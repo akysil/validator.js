@@ -1,0 +1,42 @@
+jobs:
+  check-1:
+    name: npm run lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        name: Setup Node.js 24
+        with:
+          node-version: 24
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install
+        name: Install dependencies
+      - run: npm run build
+        name: Build
+      - name: npm run lint
+        run: npm run lint
+  check-2:
+    name: echo planted; exit 3
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        name: Setup Node.js 24
+        with:
+          node-version: 24
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install
+        name: Install dependencies
+      - run: npm run build
+        name: Build
+      - name: echo planted; exit 3
+        run: echo planted; exit 3
+name: Checks
+on:
+  push:
+    branches:
+      - checks/2
+permissions:
+  contents: read
