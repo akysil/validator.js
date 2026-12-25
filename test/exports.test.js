@@ -1,3 +1,4 @@
+// own checks
 import assert from 'assert';
 import validator from '../index';
 import { locales as isPostalCodeLocales } from '../src/lib/isPostalCode';
